@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio — Fotografia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#home">TP PHOTOGRAPHER</a>
+      </div>
+      <nav class="main-nav">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#quem">Quem Somos</a>
+        <a href="#reservas">Reservas</a>
+        <a href="https://fotop.exemplo.com" target="_blank" rel="noreferrer">Eventos</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Captamos momentos. Contamos histórias.</h1>
+          <p>Fotografia profissional para eventos, retratos e projetos criativos.</p>
+          <a class="btn" href="#portfolio">Ver Portfólio</a>
+        </div>
+        <div class="hero-image">
+          <img src="img/hero.jpg" alt="Hero foto de exemplo">
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section container">
+      <h2>Portfólio</h2>
+
+      <div class="portfolio-controls">
+        <button class="filter-btn active" data-filter="*">Todos</button>
+        <button class="filter-btn" data-filter="eventos">Eventos</button>
+        <button class="filter-btn" data-filter="retratos">Retratos</button>
+        <button class="filter-btn" data-filter="estudio">Estúdio</button>
+      </div>
+
+      <div id="gallery" class="gallery">
+        <!-- cada item tem data-category para filtrar -->
+        <figure class="card" data-category="eventos">
+          <img src="img/foto1.jpg" alt="Evento 1">
+          <figcaption>
+            <h3>Casamento — Praça</h3>
+            <p>Evento — 2024</p>
+            <button class="open-lightbox">Ver</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-category="retratos">
+          <img src="img/foto2.jpg" alt="Retrato 1">
+          <figcaption>
+            <h3>Retrato — Ana</h3>
+            <p>Sessão externa</p>
+            <button class="open-lightbox">Ver</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-category="estudio">
+          <img src="img/foto3.jpg" alt="Estúdio 1">
+          <figcaption>
+            <h3>Estúdio — Minimal</h3>
+            <p>Projeto pessoal</p>
+            <button class="open-lightbox">Ver</button>
+          </figcaption>
+        </figure>
+
+        <!-- repete / adiciona mais fotos conforme precisares -->
+      </div>
+    </section>
+
+    <section id="servicos" class="section alt-bg">
+      <div class="container">
+        <h2>Serviços</h2>
+        <div class="cards">
+          <article class="service">
+            <h3>Reportagens de Evento</h3>
+            <p>Casamentos, batizados, eventos corporativos — cobertura completa.</p>
+          </article>
+          <article class="service">
+            <h3>Retratos & Portfólios</h3>
+            <p>Sessões individuais, ensaios profissionais, book fotográfico.</p>
+          </article>
+          <article class="service">
+            <h3>Estúdio</h3>
+            <p>Sessões controladas com iluminação profissional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quem" class="section container">
+      <h2>Quem Somos</h2>
+      <div class="who">
+        <div class="who-text">
+          <p>Somos uma dupla de fotógrafos com paixão por captar emoções. Com experiência em eventos e estúdio, procuramos criar imagens que contem histórias.</p>
+        </div>
+        <div class="who-image">
+          <img src="img/team.jpg" alt="Foto da equipa">
+        </div>
+      </div>
+    </section>
+
+    <section id="reservas" class="section contact container">
+      <h2>Reservas</h2>
+      <p>Preenche o formulário e vamos combinar os detalhes.</p>
+
+      <form id="bookingForm" action="https://formspree.io/f/xkgqyvvq" method="POST">
+        <div class="grid-2">
+          <input type="text" name="nome" placeholder="Nome completo" required>
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+        <input type="tel" name="telefone" placeholder="Telefone">
+        <label for="data">Data desejada</label>
+        <input type="date" name="data" id="data">
+
+        <label for="pacote">Escolha um pacote</label>
+        <select name="pacote" id="pacote" required>
+          <option value="">-- Selecionar --</option>
+          <option value="basico">Básico — Cobertura 2h</option>
+          <option value="standard">Standard — Cobertura 4h + 30 fotos editadas</option>
+          <option value="premium">Premium — Cobertura completa + álbum</option>
+        </select>
+
+        <label>Serviços adicionais</label>
+        <div class="checkboxes">
+          <label><input type="checkbox" name="extras" value="album"> Álbum impresso</label>
+          <label><input type="checkbox" name="extras" value="deslocacao"> Deslocação fora da zona</label>
+          <label><input type="checkbox" name="extras" value="drone"> Filmagens com drone</label>
+        </div>
+
+        <textarea name="mensagem" rows="4" placeholder="Diz-nos mais sobre o evento / necessidades"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Enviar Reserva</button>
+          <div id="formStatus" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="ano"></span> TP PHOTOGRAPHER — Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox (simples) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lbClose" class="lb-close" aria-label="Fechar">✕</button>
+    <img id="lbImage" src="" alt="">
+    <div id="lbCaption" class="lb-caption"></div>
+    <button id="lbPrev" class="lb-nav">‹</button>
+    <button id="lbNext" class="lb-nav">›</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
